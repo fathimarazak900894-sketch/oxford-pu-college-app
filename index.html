@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oxford PU College | Oxford Education Society — Ever Onward</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cinzel"', 'serif'],
+          },
+          colors: {
+            oxford: {
+              blue: '#0028A8',
+              royal: '#0B3BD6',
+              navy: '#071438',
+              gold: '#D97706',
+              sky: '#EFF4FF',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .crest-shadow {
+      filter: drop-shadow(0 6px 14px rgba(0, 40, 168, 0.18));
+    }
+    .dark .crest-shadow {
+      filter: drop-shadow(0 6px 16px rgba(59, 130, 246, 0.25));
+    }
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-animate {
+      animation: modalIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-blue-700 selection:text-white">
+
+  <!-- Reusable SVG Logo Definition -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+    <symbol id="oes-crest" viewBox="0 0 240 250">
+      <defs>
+        <pattern id="shieldStripes" width="6" height="10" patternUnits="userSpaceOnUse">
+          <line x1="3" y1="0" x2="3" y2="10" stroke="#0028A8" stroke-width="2.1" />
+        </pattern>
+      </defs>
+      <!-- Outer White Backdrop for Dark Mode Contrast -->
+      <circle cx="120" cy="125" r="116" fill="#FFFFFF" />
+      <!-- Top Ribbon: EVER ONWARD -->
+      <path d="M48 34 Q120 12 192 34 L182 56 Q120 36 58 56 Z" fill="#FFFFFF" stroke="#0028A8" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M48 34 L38 44 L56 54 Z" fill="#0028A8"/>
+      <path d="M192 34 L202 44 L184 54 Z" fill="#0028A8"/>
+      <text x="120" y="42" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14.5" letter-spacing="1.2" fill="#0A1B4D">EVER ONWARD</text>
+
+      <!-- Ornate Scrollwork Frame -->
+      <path d="M62 72 C42 72, 36 92, 52 102 C30 108, 26 135, 48 144 C26 154, 28 186, 56 188 C68 206, 98 208, 120 198 C142 208, 172 206, 184 188 C212 186, 214 154, 192 144 C214 135, 210 108, 188 102 C204 92, 198 72, 178 72 C164 56, 138 56, 120 68 C102 56, 76 56, 62 72 Z" fill="#FFFFFF" stroke="#0028A8" stroke-width="3.5" stroke-linejoin="round"/>
+
+      <!-- Striped Shield Interior -->
+      <path d="M68 78 C84 68, 104 68, 120 78 C136 68, 156 68, 172 78 L172 166 C172 184, 144 192, 120 186 C96 192, 68 184, 68 166 Z" fill="url(#shieldStripes)" stroke="#0028A8" stroke-width="3"/>
+
+      <!-- Central Cross Emblem -->
+      <g transform="translate(120, 105)">
+        <path d="M-7 -24 L7 -24 L7 -7 L22 -7 L22 7 L7 7 L7 25 L-7 25 L-7 7 L-22 7 L-22 -7 L-7 -7 Z" fill="#0028A8" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+        <circle cx="0" cy="-24" r="4" fill="#0028A8"/>
+        <circle cx="0" cy="25" r="4" fill="#0028A8"/>
+        <circle cx="-22" cy="0" r="4" fill="#0028A8"/>
+        <circle cx="22" cy="0" r="4" fill="#0028A8"/>
+      </g>
+
+      <!-- Bold OES Letters -->
+      <text x="120" y="168" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="44" letter-spacing="3" fill="#0028A8" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">OES</text>
+
+      <!-- Bottom Banner: OXFORD EDUCATION SOCIETY -->
+      <path d="M18 194 Q120 222 222 194 L214 222 Q120 248 26 222 Z" fill="#FFFFFF" stroke="#0028A8" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M18 194 L12 174 L32 180 L28 197 Z" fill="#0028A8"/>
+      <path d="M222 194 L228 174 L208 180 L212 197 Z" fill="#0028A8"/>
+      <text x="120" y="218" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11.2" letter-spacing="0.6" fill="#0A1B4D">OXFORD EDUCATION SOCIETY</text>
+    </symbol>
+  </svg>
+
+  <!-- Top Utility Bar -->
+  <div class="bg-[#0028A8] text-white text-xs sm:text-sm py-2 px-4 border-b border-blue-900">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 font-semibold tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Admissions Open 2026–27 (I & II PU)
+        </span>
+        <span class="hidden md:inline text-blue-200">|</span>
+        <span class="hidden md:inline text-blue-100">Science • Commerce • Arts</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://maps.app.goo.gl/81CAVxoBfYJBAW8u8?g_st=aw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-amber-300 transition font-medium">
+          <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Campus Location (Google Maps)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Identity with Uploaded OES Logo -->
+      <a href="#top" class="flex items-center gap-3.5 group">
+        <svg class="w-14 h-14 sm:w-16 sm:h-16 crest-shadow transition-transform duration-300 group-hover:scale-105 shrink-0">
+          <use href="#oes-crest"></use>
+        </svg>
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-widest text-[#0028A8] dark:text-blue-400">Oxford Education Society • Ever Onward</span>
+          <h1 class="font-serif text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-tight">Oxford PU College</h1>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700 dark:text-slate-300">
+        <a href="#journey" class="hover:text-[#0028A8] dark:hover:text-blue-400 transition">Admissions Journey</a>
+        <a href="#facilities" class="hover:text-[#0028A8] dark:hover:text-blue-400 transition">Campus Facilities</a>
+        <a href="#courses" class="hover:text-[#0028A8] dark:hover:text-blue-400 transition">Streams & Courses</a>
+        <a href="#location" class="hover:text-[#0028A8] dark:hover:text-blue-400 transition">Location</a>
+      </nav>
+
+      <!-- Right Actions: Theme Switcher + Quick Apply -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Dark / Light Mode Toggle -->
+        <button id="themeToggle" type="button" aria-label="Toggle Dark or Light Mode" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <svg id="sunIcon" class="w-4 h-4 text-amber-500 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 text-[#0028A8] block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+
+        <button onclick="openModal('modal-application')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0028A8] hover:bg-blue-800 text-white text-sm font-bold shadow-md shadow-blue-900/20 transition cursor-pointer">
+          <span>Apply Now</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-[#071952] to-[#0028A8] text-white py-16 sm:py-24">
+    <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 28px 28px;"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-xs sm:text-sm font-semibold text-blue-100">
+            <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[11px]">OES</span>
+            <span>Managed by Oxford Education Society — "Ever Onward"</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-tight tracking-tight">
+            Shaping Tomorrow’s Scholars with Excellence &amp; Integrity
+          </h2>
+          <p class="text-base sm:text-lg text-blue-100/90 max-w-2xl leading-relaxed">
+            Experience holistic Pre-University education combining board exam mastery, integrated competitive coaching (KCET, NEET, JEE, CA Foundation), modern digital infrastructure, and dedicated mentorship.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button onclick="openModal('modal-application')" class="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg transition cursor-pointer">
+              Submit Online Application
+            </button>
+            <a href="#journey" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base transition">
+              Explore Admission Steps
+            </a>
+            <a href="https://maps.app.goo.gl/81CAVxoBfYJBAW8u8?g_st=aw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-blue-950/70 hover:bg-blue-950 border border-blue-400/30 text-blue-100 font-semibold text-sm transition">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>View Campus Map</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Crest Showcase Card -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 text-center max-w-sm w-full shadow-2xl">
+            <div class="mx-auto w-40 h-40 sm:w-44 sm:h-44 mb-5 flex items-center justify-center">
+              <svg class="w-full h-full drop-shadow-xl">
+                <use href="#oes-crest"></use>
+              </svg>
+            </div>
+            <p class="font-serif text-xl font-bold text-white tracking-wide">OXFORD PU COLLEGE</p>
+            <p class="text-xs uppercase tracking-[0.2em] text-amber-300 font-bold mt-1">Ever Onward • Est. OES</p>
+            <div class="mt-6 grid grid-cols-3 gap-2 pt-5 border-t border-white/15 text-center">
+              <div>
+                <span class="block text-xl font-extrabold text-white">98%+</span>
+                <span class="text-[11px] text-blue-200">Board Results</span>
+              </div>
+              <div>
+                <span class="block text-xl font-extrabold text-amber-300">100%</span>
+                <span class="text-[11px] text-blue-200">Lab Access</span>
+              </div>
+              <div>
+                <span class="block text-xl font-extrabold text-white">3</span>
+                <span class="text-[11px] text-blue-200">PU Streams</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: BEGIN YOUR JOURNEY AT OXFORD PU COLLEGE (All 3 Interactive & Openable) -->
+  <section id="journey" class="py-16 sm:py-24 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/70 text-[#0028A8] dark:text-blue-300 font-bold text-xs uppercase tracking-wider mb-3">
+          Step-by-Step Admissions Portal
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+          Begin Your Journey at Oxford PU College
+        </h2>
+        <p class="mt-3 text-slate-600 dark:text-slate-400 text-base sm:text-lg">
+          Click any of the three admission steps below to open the interactive application form, explore courses &amp; schedule a campus visit, or verify your enrollment documents.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Option 1: Submit Online Application -->
+        <div onclick="openModal('modal-application')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openModal('modal-application')" class="group relative bg-slate-50 dark:bg-slate-800/80 rounded-3xl p-8 border-2 border-slate-200/80 dark:border-slate-700 hover:border-[#0028A8] dark:hover:border-blue-400 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="w-12 h-12 rounded-2xl bg-[#0028A8] text-white font-extrabold text-lg flex items-center justify-center shadow-md">01</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Open Portal</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-[#0028A8] dark:group-hover:text-blue-400 transition">
+              Submit Online Application
+            </h3>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Complete your 2026–27 Pre-University registration online in minutes. Select your preferred stream (PCMB, PCMC, EBAC, HEBA) and receive an instant Application ID.
+            </p>
+          </div>
+          <div class="mt-8 pt-5 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-[#0028A8] dark:text-blue-400 font-bold text-sm">
+            <span>Open Application Form</span>
+            <span class="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-950 flex items-center justify-center group-hover:translate-x-1 transition-transform">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Option 2: Campus Visit and Courses -->
+        <div onclick="openModal('modal-visit-courses')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openModal('modal-visit-courses')" class="group relative bg-slate-50 dark:bg-slate-800/80 rounded-3xl p-8 border-2 border-slate-200/80 dark:border-slate-700 hover:border-[#0028A8] dark:hover:border-blue-400 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="w-12 h-12 rounded-2xl bg-[#0028A8] text-white font-extrabold text-lg flex items-center justify-center shadow-md">02</span>
+              <span class="px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950 text-[#0028A8] dark:text-blue-300 text-xs font-bold">Courses &amp; Tour</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-[#0028A8] dark:group-hover:text-blue-400 transition">
+              Campus Visit and Courses
+            </h3>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Explore detailed Science, Commerce, and Arts subject combinations, integrated coaching tracks, and book a guided campus visit with academic counselors.
+            </p>
+          </div>
+          <div class="mt-8 pt-5 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-[#0028A8] dark:text-blue-400 font-bold text-sm">
+            <span>View Courses &amp; Book Visit</span>
+            <span class="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-950 flex items-center justify-center group-hover:translate-x-1 transition-transform">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Option 3: Document Verification and Enrollment -->
+        <div onclick="openModal('modal-verification')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openModal('modal-verification')" class="group relative bg-slate-50 dark:bg-slate-800/80 rounded-3xl p-8 border-2 border-slate-200/80 dark:border-slate-700 hover:border-[#0028A8] dark:hover:border-blue-400 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="w-12 h-12 rounded-2xl bg-[#0028A8] text-white font-extrabold text-lg flex items-center justify-center shadow-md">03</span>
+              <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Checklist &amp; Slot</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-[#0028A8] dark:group-hover:text-blue-400 transition">
+              Document Verification and Enrollment
+            </h3>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Check required SSLC/10th marks cards, Transfer &amp; Study Certificates, use our interactive readiness checklist, and reserve your admissions desk slot.
+            </p>
+          </div>
+          <div class="mt-8 pt-5 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-[#0028A8] dark:text-blue-400 font-bold text-sm">
+            <span>Open Verification Checklist</span>
+            <span class="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-950 flex items-center justify-center group-hover:translate-x-1 transition-transform">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CAMPUS FACILITIES (All 5 Requested Options Clickable & Openable) -->
+  <section id="facilities" class="py-16 sm:py-24 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-blue-100 dark:bg-blue-950 text-[#0028A8] dark:text-blue-300 font-bold text-xs uppercase tracking-wider mb-3">
+            World-Class Infrastructure
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+            Campus Facilities &amp; Student Support
+          </h2>
+        </div>
+        <p class="text-slate-600 dark:text-slate-400 max-w-md text-sm sm:text-base">
+          Click on any facility card below to view complete specifications, schedules, and student access details.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Facility 1: Advanced Labs -->
+        <div onclick="openFacilityModal('labs')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openFacilityModal('labs')" class="group bg-white dark:bg-slate-900 rounded-2xl p-7 border border-slate-200 dark:border-slate-800 hover:border-[#0028A8] dark:hover:border-blue-400 shadow-sm hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="w-13 h-13 rounded-2xl bg-blue-50 dark:bg-blue-950/80 text-[#0028A8] dark:text-blue-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-[#0028A8] dark:group-hover:text-blue-400 transition">Advanced Labs</h3>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Dedicated Physics, Chemistry, Biology, and High-Speed Computer Science laboratories built to PU Board &amp; competitive practical standards.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#0028A8] dark:text-blue-400">
+            <span>Open Lab Details</span>
+            <span>→</span>
+          </div>
+        </div>
+
+        <!-- Facility 2: Digital Library -->
+        <div onclick="openFacilityModal('library')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openFacilityModal('library')" class="group bg-white dark:bg-slate-900 rounded-2xl p-7 border border-slate-200 dark:border-slate-800 hover:border-[#0028A8] dark:hover:border-blue-400 shadow-sm hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="w-13 h-13 rounded-2xl bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-[#0028A8] dark:group-hover:text-blue-400 transition">Digital Library</h3>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              15,000+ reference volumes, NCERT &amp; competitive question banks, e-journals, and quiet digital reading terminals for focused self-study.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#0028A8] dark:text-blue-400">
+            <span>Open Library Details</span>
+            <span>→</span>
+          </div>
+        </div>
+
+        <!-- Facility 3: Sports & Athletics -->
+        <div onclick="openFacilityModal('sports')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openFacilityModal('sports')" class="group bg-white dark:bg-slate-900 rounded-2xl p-7 border border-slate-200 dark:border-slate-800 hover:border-[#0028A8] dark:hover:border-blue-400 shadow-sm hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="w-13 h-13 rounded-2xl bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-[#0028A8] dark:group-hover:text-blue-400 transition">Sports &amp; Athletics</h3>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Expansive outdoor courts, track &amp; field facilities, indoor sports arena, and professional physical education coaching for inter-college tournaments.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#0028A8] dark:text-blue-400">
+            <span>Open Sports Details</span>
+            <span>→</span>
+          </div>
+        </div>
+
+        <!-- Facility 4: Safe Transport -->
+        <div onclick="openFacilityModal('transport')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openFacilityModal('transport')" class="group bg-white dark:bg-slate-900 rounded-2xl p-7 border border-slate-200 dark:border-slate-800 hover:border-[#0028A8] dark:hover:border-blue-400 shadow-sm hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="w-13 h-13 rounded-2xl bg-amber-50 dark:bg-amber-950/80 text-amber-700 dark:text-amber-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-[#0028A8] dark:group-hover:text-blue-400 transition">Safe Transport</h3>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              GPS-enabled college bus fleet covering major residential routes with trained drivers, speed governors, and dedicated student safety attendants.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#0028A8] dark:text-blue-400">
+            <span>Open Transport Routes</span>
+            <span>→</span>
+          </div>
+        </div>
+
+        <!-- Facility 5: Experienced Faculty -->
+        <div onclick="openFacilityModal('faculty')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openFacilityModal('faculty')" class="group bg-white dark:bg-slate-900 rounded-2xl p-7 border border-slate-200 dark:border-slate-800 hover:border-[#0028A8] dark:hover:border-blue-400 shadow-sm hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between sm:col-span-2 lg:col-span-2">
+          <div class="flex flex-col sm:flex-row sm:items-start gap-6">
+            <div class="w-14 h-14 rounded-2xl bg-purple-50 dark:bg-purple-950/80 text-purple-700 dark:text-purple-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-[#0028A8] dark:group-hover:text-blue-400 transition">Experienced Faculty</h3>
+              <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Learn from highly qualified postgraduate lecturers and competitive exam mentors with 10+ years of teaching excellence, personalized doubt-clearing clinics, and regular parent-teacher progress reviews.
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#0028A8] dark:text-blue-400">
+            <span>Meet Our Departments &amp; Mentorship Model</span>
+            <span>→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ACADEMIC STREAMS OVERVIEW -->
+  <section id="courses" class="py-16 sm:py-20 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="font-serif text-3xl font-extrabold text-slate-900 dark:text-white">Pre-University Academic Streams</h2>
+        <p class="mt-2.5 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+          Recognized by the Department of Pre-University Education, Government of Karnataka.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0028A8] dark:text-blue-400">Science Stream</span>
+          <h3 class="text-xl font-bold mt-1 text-slate-900 dark:text-white">PCMB &amp; PCMC</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Physics, Chemistry, Mathematics with Biology or Computer Science. Integrated KCET, NEET &amp; JEE coaching.</p>
+          <button onclick="openModal('modal-application')" class="mt-4 text-sm font-bold text-[#0028A8] dark:text-blue-400 hover:underline cursor-pointer">Apply for Science →</button>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">Commerce Stream</span>
+          <h3 class="text-xl font-bold mt-1 text-slate-900 dark:text-white">EBAC &amp; EBAS</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Economics, Business Studies, Accountancy with Computer Science or Statistics. Includes CA / CS Foundation prep.</p>
+          <button onclick="openModal('modal-application')" class="mt-4 text-sm font-bold text-[#0028A8] dark:text-blue-400 hover:underline cursor-pointer">Apply for Commerce →</button>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Arts &amp; Humanities</span>
+          <h3 class="text-xl font-bold mt-1 text-slate-900 dark:text-white">HEPS &amp; HEBA</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">History, Economics, Political Science, Sociology / Optional English with civil services &amp; CLAT orientation.</p>
+          <button onclick="openModal('modal-application')" class="mt-4 text-sm font-bold text-[#0028A8] dark:text-blue-400 hover:underline cursor-pointer">Apply for Arts →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: CAMPUS LOCATION & DIRECTIONS -->
+  <section id="location" class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden grid lg:grid-cols-12">
+        <div class="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between space-y-6">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950 text-[#0028A8] dark:text-blue-300 text-xs font-bold uppercase tracking-wider">
+              Campus Location &amp; Navigation
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-3">
+              Visit Oxford PU College Campus
+            </h2>
+            <p class="mt-3 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+              Our campus is easily accessible via major road networks and our dedicated college transport fleet. Use the direct Google Maps pin below for live turn-by-turn directions.
+            </p>
+            <div class="mt-6 space-y-3 text-sm">
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-[#0028A8] dark:text-blue-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <div>
+                  <p class="font-bold text-slate-900 dark:text-white">Oxford PU College (Oxford Education Society)</p>
+                  <p class="text-slate-500 dark:text-slate-400 break-all">https://maps.app.goo.gl/81CAVxoBfYJBAW8u8?g_st=aw</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-[#0028A8] dark:text-blue-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <div>
+                  <p class="font-bold text-slate-900 dark:text-white">Admissions Office Hours</p>
+                  <p class="text-slate-500 dark:text-slate-400">Monday – Saturday: 9:00 AM to 5:00 PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="https://maps.app.goo.gl/81CAVxoBfYJBAW8u8?g_st=aw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0028A8] hover:bg-blue-800 text-white font-bold text-sm shadow-md transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              <span>Open in Google Maps</span>
+            </a>
+            <button onclick="copyMapLink()" id="copyLinkBtn" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm transition cursor-pointer">
+              <span>Copy Location Link</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual Interactive Map Card -->
+        <div class="lg:col-span-6 bg-gradient-to-br from-blue-900 via-[#0028A8] to-slate-900 p-8 sm:p-10 text-white flex flex-col items-center justify-center text-center relative min-h-[300px]">
+          <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px); background-size: 32px 32px;"></div>
+          <div class="relative z-10 max-w-sm space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center shadow-xl animate-bounce">
+              <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold">Oxford PU College Campus Pin</h3>
+            <p class="text-sm text-blue-100">Tap below to launch Google Maps navigation directly to our main entrance gate.</p>
+            <a href="https://maps.app.goo.gl/81CAVxoBfYJBAW8u8?g_st=aw" target="_blank" rel="noopener noreferrer" class="inline-block px-6 py-3 rounded-xl bg-white text-[#0028A8] font-extrabold text-sm hover:bg-amber-300 hover:text-slate-950 transition shadow-lg">
+              Launch GPS Directions →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <svg class="w-12 h-12 shrink-0">
+          <use href="#oes-crest"></use>
+        </svg>
+        <div>
+          <p class="font-serif text-white font-bold text-lg">Oxford PU College</p>
+          <p class="text-xs text-slate-400">Oxford Education Society • Ever Onward</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 text-sm font-medium">
+        <button onclick="openModal('modal-application')" class="hover:text-white cursor-pointer">Online Application</button>
+        <button onclick="openModal('modal-visit-courses')" class="hover:text-white cursor-pointer">Campus Visit &amp; Courses</button>
+        <button onclick="openModal('modal-verification')" class="hover:text-white cursor-pointer">Document Verification</button>
+        <a href="https://maps.app.goo.gl/81CAVxoBfYJBAW8u8?g_st=aw" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300">Google Maps Location</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: SUBMIT ONLINE APPLICATION                                    -->
+  <!-- ===================================================================== -->
+  <div id="modal-application" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto" onclick="if(event.target===this)closeModal('modal-application')">
+    <div class="modal-animate bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl my-8 relative">
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3">
+          <svg class="w-11 h-11 shrink-0"><use href="#oes-crest"></use></svg>
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#0028A8] dark:text-blue-400">Step 01 • Admissions 2026–27</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Submit Online Application</h3>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-application')" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <form id="applicationForm" onsubmit="handleApplicationSubmit(event)" class="mt-6 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Student Full Name *</label>
+            <input type="text" required placeholder="Enter student's full name" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#0028A8]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Parent / Guardian Name *</label>
+            <input type="text" required placeholder="Enter parent's name" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#0028A8]" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Mobile Number *</label>
+            <input type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#0028A8]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Email Address</label>
+            <input type="email" placeholder="student@example.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#0028A8]" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Preferred PU Combination *</label>
+            <select required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#0028A8]">
+              <option value="">Select Stream &amp; Combination</option>
+              <option value="PCMB">Science — PCMB (Physics, Chemistry, Maths, Biology)</option>
+              <option value="PCMC">Science — PCMC (Physics, Chemistry, Maths, Comp. Sci)</option>
+              <option value="EBAC">Commerce — EBAC (Economics, Business, Accountancy, Comp. Sci)</option>
+              <option value="EBAS">Commerce — EBAS (Economics, Business, Accountancy, Statistics)</option>
+              <option value="HEPS">Arts — HEPS (History, Economics, Pol. Science, Sociology)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">10th / SSLC Board &amp; % *</label>
+            <input type="text" required placeholder="e.g., CBSE / SSLC - 92%" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#0028A8]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Previous School Name &amp; City *</label>
+          <input type="text" required placeholder="Enter previous school name" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-[#0028A8]" />
+        </div>
+
+        <div id="applicationSuccess" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 text-sm">
+          <p class="font-extrabold">Application Submitted Successfully!</p>
+          <p class="mt-1">Your Reference Number is <span id="appRefCode" class="font-mono font-bold underline">OES-2026-8841</span>. Proceed to Step 02 (Campus Visit) or Step 03 (Document Verification).</p>
+        </div>
+
+        <div class="pt-3 flex flex-wrap items-center justify-end gap-3">
+          <button type="button" onclick="closeModal('modal-application')" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold cursor-pointer">Close</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#0028A8] hover:bg-blue-800 text-white text-sm font-bold shadow-md cursor-pointer">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: CAMPUS VISIT AND COURSES                                     -->
+  <!-- ===================================================================== -->
+  <div id="modal-visit-courses" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto" onclick="if(event.target===this)closeModal('modal-visit-courses')">
+    <div class="modal-animate bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl my-8 relative">
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0028A8] dark:text-blue-400">Step 02 • Academic Guidance &amp; Tour</span>
+          <h3 class="font-serif text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Campus Visit and Courses</h3>
+        </div>
+        <button onclick="closeModal('modal-visit-courses')" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <!-- Course Highlights -->
+        <div class="space-y-3">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400">Available PU Course Combinations</h4>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <p class="font-bold text-slate-900 dark:text-white text-sm">Science: PCMB / PCMC</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Includes daily practical lab hours + KCET, NEET &amp; JEE test series.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <p class="font-bold text-slate-900 dark:text-white text-sm">Commerce: EBAC / EBAS</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Tally &amp; accounting lab workshops + CA/CMA Foundation orientation.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <p class="font-bold text-slate-900 dark:text-white text-sm">Arts: HEPS / HEBA</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Public speaking, humanities seminars, and competitive aptitude training.</p>
+          </div>
+          <a href="https://maps.app.goo.gl/81CAVxoBfYJBAW8u8?g_st=aw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-[#0028A8] dark:text-blue-400 hover:underline pt-1">
+            <span>📍 Open Campus Google Maps Pin</span>
+          </a>
+        </div>
+
+        <!-- Book a Campus Visit Form -->
+        <form onsubmit="handleVisitSubmit(event)" class="space-y-3.5 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-slate-700 dark:text-slate-200">Schedule a Guided Campus Visit</h4>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Visitor / Parent Name *</label>
+            <input type="text" required placeholder="Your full name" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Contact Phone *</label>
+            <input type="tel" required placeholder="+91 90000 00000" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Preferred Date *</label>
+              <input type="date" required class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Time Slot *</label>
+              <select class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs">
+                <option>10:00 AM – 11:30 AM</option>
+                <option>12:00 PM – 01:30 PM</option>
+                <option>02:30 PM – 04:30 PM</option>
+              </select>
+            </div>
+          </div>
+          <div id="visitSuccess" class="hidden p-3 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 text-xs font-semibold">
+            Campus tour confirmed! Our Admissions Counselor will welcome you at the main reception.
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0028A8] hover:bg-blue-800 text-white text-sm font-bold cursor-pointer">Confirm Campus Visit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: DOCUMENT VERIFICATION AND ENROLLMENT                         -->
+  <!-- ===================================================================== -->
+  <div id="modal-verification" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto" onclick="if(event.target===this)closeModal('modal-verification')">
+    <div class="modal-animate bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl my-8 relative">
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0028A8] dark:text-blue-400">Step 03 • Final Admission Formalities</span>
+          <h3 class="font-serif text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Document Verification &amp; Enrollment</h3>
+        </div>
+        <button onclick="closeModal('modal-verification')" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="mt-5 space-y-5">
+        <p class="text-sm text-slate-600 dark:text-slate-300">
+          Tick off the documents you currently have ready to check your enrollment readiness before visiting the Oxford PU College Admissions Office:
+        </p>
+
+        <div class="space-y-2.5" id="docChecklist">
+          <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
+            <input type="checkbox" onchange="updateDocProgress()" class="doc-check w-4 h-4 accent-[#0028A8]" />
+            <span class="text-sm font-medium">Original SSLC / Class 10 Marks Card (+ 2 Attested Copies)</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
+            <input type="checkbox" onchange="updateDocProgress()" class="doc-check w-4 h-4 accent-[#0028A8]" />
+            <span class="text-sm font-medium">Original Transfer Certificate (TC) from Previous School</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
+            <input type="checkbox" onchange="updateDocProgress()" class="doc-check w-4 h-4 accent-[#0028A8]" />
+            <span class="text-sm font-medium">Conduct &amp; Study Certificate (Minimum 7 Years Study Proof)</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
+            <input type="checkbox" onchange="updateDocProgress()" class="doc-check w-4 h-4 accent-[#0028A8]" />
+            <span class="text-sm font-medium">6 Recent Passport-Size Color Photographs &amp; Student Aadhaar Copy</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
+            <input type="checkbox" onchange="updateDocProgress()" class="doc-check w-4 h-4 accent-[#0028A8]" />
+            <span class="text-sm font-medium">Caste / Income Certificate &amp; Migration Certificate (if Non-Karnataka Board)</span>
+          </label>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase text-[#0028A8] dark:text-blue-300">Readiness Status: <span id="docCountText">0 of 5 Checked</span></p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Provisional admission is permitted pending original marks card issuance.</p>
+          </div>
+          <button onclick="generateVerificationToken()" class="px-4 py-2.5 rounded-xl bg-[#0028A8] hover:bg-blue-800 text-white text-xs font-bold shrink-0 cursor-pointer">
+            Generate Verification Token
+          </button>
+        </div>
+
+        <div id="tokenOutput" class="hidden p-3.5 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 text-xs font-bold">
+          Priority Verification Token Generated: <span id="tokenCode" class="font-mono underline">VER-OES-409</span> — Present this at Desk #2 on campus.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: DYNAMIC FACILITY DETAIL MODAL (All 5 Facilities)             -->
+  <!-- ===================================================================== -->
+  <div id="modal-facility" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto" onclick="if(event.target===this)closeModal('modal-facility')">
+    <div class="modal-animate bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl my-8 relative">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <span id="facilityBadge" class="text-xs font-extrabold uppercase tracking-wider text-[#0028A8] dark:text-blue-400">Campus Facility</span>
+          <h3 id="facilityTitle" class="font-serif text-2xl font-extrabold text-slate-900 dark:text-white mt-1">Facility Name</h3>
+        </div>
+        <button onclick="closeModal('modal-facility')" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="mt-5 space-y-4">
+        <p id="facilityDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        <ul id="facilityHighlights" class="space-y-2 text-sm text-slate-800 dark:text-slate-200"></ul>
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs flex items-center justify-between">
+          <span class="font-bold text-slate-700 dark:text-slate-300">Timings / Access:</span>
+          <span id="facilityTiming" class="font-semibold text-[#0028A8] dark:text-blue-400"></span>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-3">
+        <button onclick="closeModal('modal-facility'); openModal('modal-visit-courses')" class="px-5 py-2.5 rounded-xl bg-[#0028A8] hover:bg-blue-800 text-white text-xs font-bold cursor-pointer">Book Campus Tour to Inspect</button>
+        <button onclick="closeModal('modal-facility')" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Dark & Light Mode Toggle with Persistence
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        htmlEl.classList.add('dark');
+        themeLabel.textContent = 'Light Mode';
+      } else {
+        htmlEl.classList.remove('dark');
+        themeLabel.textContent = 'Dark Mode';
+      }
+      localStorage.setItem('oxford-pu-theme', theme);
+    }
+
+    const savedTheme = localStorage.getItem('oxford-pu-theme') || 'light';
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = htmlEl.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(nextTheme);
+    });
+
+    // 2. Modal Open / Close Controls
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['modal-application', 'modal-visit-courses', 'modal-verification', 'modal-facility'].forEach(closeModal);
+      }
+    });
+
+    // 3. Application Form Submission
+    function handleApplicationSubmit(e) {
+      e.preventDefault();
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('appRefCode').textContent = `OES-2026-${randomNum}`;
+      document.getElementById('applicationSuccess').classList.remove('hidden');
+    }
+
+    // 4. Campus Visit Submission
+    function handleVisitSubmit(e) {
+      e.preventDefault();
+      document.getElementById('visitSuccess').classList.remove('hidden');
+    }
+
+    // 5. Document Verification Checklist
+    function updateDocProgress() {
+      const checks = document.querySelectorAll('.doc-check');
+      const checkedCount = Array.from(checks).filter(c => c.checked).length;
+      document.getElementById('docCountText').textContent = `${checkedCount} of ${checks.length} Checked`;
+    }
+
+    function generateVerificationToken() {
+      const code = Math.floor(100 + Math.random() * 900);
+      document.getElementById('tokenCode').textContent = `VER-OES-${code}`;
+      document.getElementById('tokenOutput').classList.remove('hidden');
+    }
+
+    // 6. Facility Details Data & Dynamic Modal
+    const facilityData = {
+      labs: {
+        badge: 'Infrastructure • Science & IT',
+        title: 'Advanced Labs',
+        desc: 'Oxford PU College houses spacious, ventilated, and fully equipped laboratories designed to give every student hands-on experimental mastery aligned with Karnataka PU Board practicals.',
+        highlights: [
+          '✓ Separate Physics, Chemistry, Biology & Electronics Laboratories',
+          '✓ High-Speed Computer Science Lab with modern workstations & licensed software',
+          '✓ Dedicated lab demonstrators and strict safety equipment protocols',
+          '✓ Individual apparatus sets ensuring zero waiting time during practicals'
+        ],
+        timing: 'Mon – Sat | 8:30 AM – 4:30 PM'
+      },
+      library: {
+        badge: 'Learning Resource Center',
+        title: 'Digital Library',
+        desc: 'Our serene Digital Library blends classic academic reference collections with high-speed digital research stations to support board preparation and competitive exams.',
+        highlights: [
+          '✓ Over 15,000+ textbooks, encyclopedias, and reference volumes',
+          '✓ Digital e-library terminals with KCET, NEET, JEE & CA archive papers',
+          '✓ Daily newspapers, science periodicals, and quiet reading cubicles',
+          '✓ Automated barcode book-borrowing system for all enrolled PU students'
+        ],
+        timing: 'Mon – Sat | 8:00 AM – 5:30 PM'
+      },
+      sports: {
+        badge: 'Physical Education & Wellness',
+        title: 'Sports & Athletics',
+        desc: 'True to our motto "Ever Onward", we nurture physical fitness, teamwork, and sportsmanship alongside academic rigor.',
+        highlights: [
+          '✓ Outdoor courts for Basketball, Volleyball, Throwball, and Badminton',
+          '✓ Athletics track & field coaching and annual inter-college sports meet',
+          '✓ Indoor games room featuring Table Tennis, Chess, and Carrom',
+          '✓ Dedicated Physical Education Director and tournament selection trials'
+        ],
+        timing: 'Morning & After-Class Coaching Slots'
+      },
+      transport: {
+        badge: 'Student Commute & Safety',
+        title: 'Safe Transport',
+        desc: 'Our college-owned fleet of buses ensures punctual, comfortable, and secure daily commutes from all major neighborhoods.',
+        highlights: [
+          '✓ Real-time GPS tracking and speed-governor compliance on every bus',
+          '✓ Experienced, background-verified drivers and female route attendants',
+          '✓ Wide route network connecting major residential junctions & bus stops',
+          '✓ First-aid kits and emergency helpline support on all routes'
+        ],
+        timing: 'Morning Pick-up & 4:15 PM Return Trips'
+      },
+      faculty: {
+        badge: 'Academic Mentorship',
+        title: 'Experienced Faculty',
+        desc: 'Our greatest strength is our team of passionate educators who mentor students individually from Day 1 of I PU through II PU Board Examinations.',
+        highlights: [
+          '✓ Postgraduate & M.Phil/Ph.D. lecturers with 10+ years of PU teaching experience',
+          '✓ Daily remedial & doubt-clearing sessions after regular lecture hours',
+          '✓ Weekly unit tests, OMR-based competitive mock exams & parent SMS alerts',
+          '✓ Dedicated class mentors tracking attendance, wellness, and academic growth'
+        ],
+        timing: 'Daily One-on-One Doubt Desk: 3:30 PM – 4:30 PM'
+      }
+    };
+
+    function openFacilityModal(key) {
+      const data = facilityData[key];
+      if (!data) return;
+      document.getElementById('facilityBadge').textContent = data.badge;
+      document.getElementById('facilityTitle').textContent = data.title;
+      docume
